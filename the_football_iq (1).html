@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d0b">
+<title>THE FOOTBALL IQ</title>
+<style>
+:root{--bg:#090d0b;--panel:#111a15;--panel2:#17231b;--green:#b7ff4a;--muted:#9aa99e;--line:#26372b;--white:#f4f8f3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1d3b25 0%,var(--bg) 55%);color:var(--white);font-family:Inter,Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}.wrap{max-width:980px;margin:auto;padding:28px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:44px}
+.brand{font-weight:950;letter-spacing:1.5px;font-size:15px}.brand span{color:var(--green)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;color:var(--muted);font-size:12px}
+.hero{text-align:center;margin:30px 0 34px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:3px}
+h1{font-size:clamp(42px,8vw,76px);line-height:.95;letter-spacing:-4px;margin:15px 0 14px;font-weight:1000}
+h1 em{font-style:normal;color:var(--green)}.sub{color:var(--muted);font-size:14px;line-height:1.6}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:25px 0 42px}.stat{background:#101812;border:1px solid var(--line);padding:12px 18px;border-radius:12px;min-width:110px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.section-title{display:flex;justify-content:space-between;align-items:end;margin:0 0 15px}.section-title h2{font-size:19px;margin:0}.section-title small{color:var(--muted)}
+.levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.level{position:relative;text-align:left;background:linear-gradient(145deg,#17231b,#101711);border:1px solid var(--line);border-radius:17px;padding:20px;color:var(--white);min-height:145px;transition:.2s}
+.level:not(:disabled):hover{border-color:var(--green);transform:translateY(-2px)}.level:disabled{opacity:.42;cursor:not-allowed}
+.level .num{font-size:11px;color:var(--green);font-weight:900;letter-spacing:2px}.level h3{font-size:23px;margin:10px 0 4px}.level p{font-size:12px;color:var(--muted);margin:0}.level .right{position:absolute;right:17px;top:17px;font-size:20px}
+.level .progress{height:4px;background:#29372d;border-radius:5px;margin-top:18px;overflow:hidden}.level .progress i{display:block;height:100%;background:var(--green);width:0}
+.note{text-align:center;color:var(--muted);font-size:12px;margin:18px 0}
+#quiz{display:none;max-width:720px;margin:0 auto} .quiztop{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;color:var(--muted);font-size:12px}
+.track{height:5px;background:#26352a;border-radius:8px;overflow:hidden;margin-bottom:25px}.track i{display:block;height:100%;background:var(--green);width:0;transition:.25s}
+.qcard{background:linear-gradient(145deg,#17231b,#101711);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,34px)}
+.qtag{color:var(--green);font-size:10px;font-weight:900;letter-spacing:2px}.question{font-size:clamp(22px,4vw,31px);line-height:1.25;margin:15px 0 25px;letter-spacing:-.6px}
+.answers{display:grid;gap:10px}.answer{border:1px solid #34463a;background:#0d140f;color:var(--white);padding:15px 16px;border-radius:11px;text-align:left;display:flex;gap:12px;align-items:center;transition:.15s}.answer:hover:not(:disabled){border-color:var(--green);background:#17251a}.answer .letter{color:var(--green);font-size:12px;font-weight:900}.answer.correct{border-color:#9be83c;background:#1b3017}.answer.wrong{border-color:#d36d6d;background:#301b1b}.answer:disabled{cursor:default}
+.feedback{display:none;margin-top:17px;padding:13px 15px;border-radius:10px;background:#0b120d;color:var(--muted);font-size:13px;line-height:1.5}.feedback strong{color:var(--white)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px}.btn{border:0;border-radius:10px;padding:13px 18px;font-weight:850}.primary{background:var(--green);color:#10170d}.secondary{background:#1b2920;border:1px solid var(--line);color:var(--white)}
+#result{display:none;text-align:center;max-width:600px;margin:35px auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px 22px}
+.score{font-size:64px;font-weight:1000;color:var(--green);margin:12px}.result-title{font-size:28px;margin:8px}.result-copy{color:var(--muted);line-height:1.6;font-size:14px}
+footer{text-align:center;color:#718077;font-size:11px;margin-top:48px}
+@media(max-width:600px){.levels{grid-template-columns:1fr}header{margin-bottom:28px}.wrap{padding:20px 15px 45px}h1{letter-spacing:-2px}.level{min-height:130px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">THE <span>FOOTBALL IQ</span></div><div class="pill">⚽ THE ULTIMATE FOOTBALL QUIZ</div></header>
+<main id="home">
+<section class="hero"><div class="eyebrow">HOW WELL DO YOU REALLY KNOW FOOTBALL?</div><h1>PROVE YOUR<br><em>FOOTBALL IQ.</em></h1><div class="sub">Five levels. Fifty questions. No easy ride.<br>Score 8/10 to unlock the next level.</div>
+<div class="stats"><div class="stat"><b id="totalScore">0</b><small>TOTAL POINTS</small></div><div class="stat"><b id="unlocked">1/5</b><small>LEVELS UNLOCKED</small></div><div class="stat"><b id="best">—</b><small>BEST LEVEL SCORE</small></div></div></section>
+<div class="section-title"><h2>CHOOSE YOUR LEVEL</h2><small>8/10 to advance</small></div><section class="levels" id="levels"></section>
+<div class="note">Each level has 10 multiple-choice trivia questions. Your progress is saved on this device.</div>
+</main>
+<section id="quiz">
+<div class="quiztop"><button class="btn secondary" id="backHome">← Levels</button><span id="levelLabel">LEVEL 1</span><span id="qCount">1 / 10</span></div>
+<div class="track"><i id="bar"></i></div><div class="qcard"><div class="qtag" id="qTag">AMATEUR • QUESTION 1</div><div class="question" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback"></div><div class="actions"><span id="liveScore" class="pill">SCORE: 0</span><button class="btn primary" id="next" disabled>Next question →</button></div></div>
+</section>
+<section id="result"><div class="eyebrow" id="resultEyebrow">LEVEL COMPLETE</div><div class="score" id="finalScore">0/10</div><div class="result-title" id="resultTitle"></div><div class="result-copy" id="resultCopy"></div><div class="actions" style="justify-content:center;flex-wrap:wrap"><button class="btn secondary" id="retry">Try again</button><button class="btn primary" id="continue">Back to levels →</button></div></section>
+<footer>THE FOOTBALL IQ · BUILT FOR THE REAL FOOTBALL FANS</footer>
+</div>
+<script>
+const levels = [
+{name:"Amateur",desc:"You know the game. Now prove it.",questions:[
+["Which club did Luka Modrić join in 2012?","Real Madrid","Barcelona","Bayern Munich","Chelsea",0,"Modrić joined Real Madrid from Tottenham Hotspur in 2012."],
+["Who scored the winning goal in the 2014 World Cup final?","Lionel Messi","Mario Götze","Thomas Müller","Miroslav Klose",1,"Mario Götze scored Germany's extra-time winner against Argentina."],
+["Which country won UEFA Euro 2004?","Portugal","Italy","Greece","Czech Republic",2,"Greece defeated Portugal in the final to win Euro 2004."],
+["Who won the 2006 Ballon d'Or?","Fabio Cannavaro","Ronaldinho","Zinedine Zidane","Thierry Henry",0,"Italy captain Fabio Cannavaro won the 2006 Ballon d'Or."],
+["Which club is nicknamed 'The Old Lady'?","AC Milan","Juventus","Inter Milan","Roma",1,"Juventus is widely known as La Vecchia Signora — The Old Lady."],
+["Who was Barcelona's manager when they won the 2009 treble?","Frank Rijkaard","Luis Enrique","Pep Guardiola","Tito Vilanova",2,"Pep Guardiola led Barcelona to the treble in his first season."],
+["Which nation hosted the 2010 FIFA World Cup?","Brazil","Germany","South Africa","Japan",2,"South Africa became the first African nation to host the men's World Cup."],
+["Which goalkeeper captained Italy to the 2006 World Cup title?","Gianluigi Buffon","Dino Zoff","Angelo Peruzzi","Francesco Toldo",0,"Gianluigi Buffon was Italy's starting goalkeeper in 2006."],
+["Who scored the famous 'Hand of God' goal?","Diego Maradona","Pelé","Gabriel Batistuta","Carlos Tevez",0,"Diego Maradona scored it against England at the 1986 World Cup."],
+["Which club won the 2012 UEFA Champions League?","Bayern Munich","Chelsea","Real Madrid","Manchester United",1,"Chelsea beat Bayern Munich on penalties in the 2012 final."]
+]},
+{name:"Professional",desc:"For fans who know their football history.",questions:[
+["Who assisted Mario Götze's winning goal in the 2014 World Cup final?","Mesut Özil","André Schürrle","Toni Kroos","Thomas Müller",1,"André Schürrle provided the cross for Götze's finish."],
+["Which team eliminated Barcelona in the 2011–12 Champions League semi-finals?","Chelsea","Real Madrid","Bayern Munich","AC Milan",0,"Chelsea beat Barcelona 3–2 on aggregate in the semi-finals."],
+["Who was the first African player to win the Ballon d'Or?","Didier Drogba","Samuel Eto'o","George Weah","Abedi Pelé",2,"George Weah won the Ballon d'Or in 1995."],
+["Which club did Clarence Seedorf NOT win the Champions League with?","Ajax","Real Madrid","AC Milan","Inter Milan",3,"Seedorf won it with Ajax, Real Madrid and AC Milan, but not Inter."],
+["Who scored the winning goal in the 1999 Champions League final?","Ole Gunnar Solskjær","Teddy Sheringham","David Beckham","Ryan Giggs",0,"Solskjær scored Manchester United's dramatic late winner."],
+["Which nation did Italy defeat in the 2006 World Cup final?","France","Germany","Brazil","Portugal",0,"Italy beat France on penalties after a 1–1 draw."],
+["Who managed Porto when they won the 2004 Champions League?","Bobby Robson","José Mourinho","André Villas-Boas","Louis van Gaal",1,"José Mourinho led Porto to the 2004 title."],
+["Which club did Javier Zanetti spend most of his career with?","Real Madrid","Inter Milan","Valencia","Lazio",1,"Zanetti made over 850 appearances for Inter Milan."],
+["Who won the Golden Boot at the 2002 World Cup?","Rivaldo","Miroslav Klose","Ronaldo Nazário","Christian Vieri",2,"Brazil's Ronaldo scored eight goals at the 2002 tournament."],
+["Which team did Liverpool beat in the 2005 Champions League final?","AC Milan","Juventus","Chelsea","Barcelona",0,"Liverpool came back from 3–0 down to beat AC Milan on penalties."]
+]},
+{name:"World Class",desc:"Deep cuts, iconic nights and elite knowledge.",questions:[
+["Who scored the only goal in the 1991 European Cup final?","Dejan Savićević","Darko Pančev","Vladimir Jugović","Sinisa Mihajlović",1,"Darko Pančev scored for Red Star Belgrade against Marseille."],
+["Which club did Arsenal beat in the 1994 Cup Winners' Cup final?","Parma","Sampdoria","Real Zaragoza","Werder Bremen",0,"Arsenal beat Parma 1–0 in Copenhagen."],
+["Who was the top scorer at the 1994 FIFA World Cup?","Romário","Roberto Baggio","Hristo Stoichkov","Oleg Salenko",3,"Oleg Salenko and Hristo Stoichkov shared the Golden Boot with six goals each."],
+["Which team did Manchester United beat in the 1968 European Cup final?","Benfica","Ajax","Real Madrid","Celtic",0,"United beat Benfica 4–1 after extra time at Wembley."],
+["Who scored the fastest goal in a World Cup final?","Pelé","Johan Neeskens","Geoff Hurst","Vavá",1,"Johan Neeskens scored for the Netherlands in the 1974 final after about 90 seconds."],
+["Which club won the first edition of the Premier League in 1992–93?","Blackburn Rovers","Arsenal","Manchester United","Leeds United",2,"Manchester United won the inaugural Premier League season."],
+["Who was the first goalkeeper to win the UEFA Men's Player of the Year award?","Manuel Neuer","Iker Casillas","Gianluigi Buffon","Edwin van der Sar",0,"Manuel Neuer won the UEFA Best Player in Europe award in 2014."],
+["Which country did Denmark replace at Euro 1992?","Yugoslavia","USSR","Czechoslovakia","Romania",0,"Denmark entered after Yugoslavia was disqualified."],
+["Who scored Ajax's winner in the 1995 Champions League final?","Jari Litmanen","Patrick Kluivert","Finidi George","Marc Overmars",1,"Patrick Kluivert scored the only goal against AC Milan."],
+["Which club did Zinedine Zidane manage to three consecutive Champions League titles?","Juventus","Real Madrid","Bordeaux","France",1,"Zidane led Real Madrid to three consecutive titles from 2016 to 2018."]
+]},
+{name:"Legendary",desc:"Only serious students of the game get through.",questions:[
+["Who scored the winning goal in the 1987 European Cup final?","Rabah Madjer","Paulo Futre","Juary","Fernando Gomes",2,"Juary scored Porto's winner in the 2–1 victory over Bayern Munich."],
+["Which team did Steaua București defeat in the 1986 European Cup final?","Barcelona","Liverpool","Anderlecht","Dynamo Kyiv",0,"Steaua beat Barcelona on penalties after a goalless draw."],
+["Who was the first player sent off in a FIFA World Cup final?","Pedro Monzón","Claudio Caniggia","Gustavo Dezotti","Diego Maradona",0,"Argentina's Pedro Monzón was sent off in the 1990 final."],
+["Which club did Nottingham Forest beat in the 1979 European Cup final?","Hamburg","Malmö FF","Bayern Munich","Ajax",1,"Forest beat Malmö FF 1–0 in Munich."],
+["Who scored the decisive penalty for Italy in the Euro 2020 final shootout?","Jorginho","Federico Bernardeschi","Leonardo Bonucci","Domenico Berardi",1,"Federico Bernardeschi converted Italy's second penalty in the shootout."],
+["Which team did Deportivo La Coruña overturn a 4–1 first-leg deficit against in the 2004 Champions League quarter-finals?","AC Milan","Juventus","Porto","Manchester United",0,"Deportivo beat AC Milan 4–0 in the second leg to advance 5–4 on aggregate."],
+["Who was the manager of the Netherlands at the 1998 World Cup?","Louis van Gaal","Guus Hiddink","Dick Advocaat","Leo Beenhakker",1,"Guus Hiddink managed the Netherlands at France 1998."],
+["Which club did Lazio defeat in the 1999 UEFA Cup Winners' Cup final?","Mallorca","Paris Saint-Germain","Chelsea","Rangers",0,"Lazio beat Mallorca 2–1 in the final."],
+["Who scored the winning goal in the 1988 European Championship final?","Marco van Basten","Ruud Gullit","Ronald Koeman","Wim Kieft",0,"Van Basten's famous volley sealed the Netherlands' 2–0 win over the USSR."],
+["Which country did Cameroon defeat in their opening match at the 1990 World Cup?","Argentina","Romania","Colombia","Soviet Union",0,"Cameroon stunned defending champions Argentina 1–0."]
+]},
+{name:"Impossible",desc:"Obscure history. Absolute football nerd territory.",questions:[
+["Who scored the first-ever goal in the UEFA Champions League era (1992–93)?","Daniel Amokachi","Ronny Rosenthal","Dani","Marco van Basten",0,"Club Brugge's Daniel Amokachi scored against CSKA Moscow in the competition's group stage."],
+["Which club won the 1967 Inter-Cities Fairs Cup?","Dinamo Zagreb","Leeds United","Valencia","Ferencváros",1,"Leeds United beat Dinamo Zagreb in the two-legged final."],
+["Who was the referee for the 2002 FIFA World Cup final?","Pierluigi Collina","Urs Meier","Gilles Veissière","Markus Merk",0,"Italy's Pierluigi Collina refereed Brazil vs Germany."],
+["Which team did IFK Göteborg beat in the 1982 UEFA Cup final?","Hamburg","Standard Liège","Feyenoord","Anderlecht",1,"Göteborg defeated Standard Liège 4–0 on aggregate."],
+["Who scored the winning goal in the 1976 European Cup final shootout for Bayern Munich?","Franz Roth","Uli Hoeneß","Gerd Müller","Karl-Heinz Rummenigge",0,"Franz Roth scored Bayern's only goal in the 1–0 win over Saint-Étienne."],
+["Which nation finished third at the 1990 FIFA World Cup?","England","Italy","Argentina","West Germany",1,"Hosts Italy beat England 2–1 in the third-place match."],
+["Who was the first substitute to score in a World Cup final?","Dick Nanninga","Andrés Iniesta","Bert Patenaude","Geoff Hurst",0,"Dick Nanninga scored for the Netherlands in the 1978 final after coming on as a substitute."],
+["Which club did Parma defeat in the 1993 European Cup Winners' Cup final?","Royal Antwerp","Arsenal","Werder Bremen","Monaco",0,"Parma beat Royal Antwerp 3–1 in the final."],
+["Who scored the only goal in the 1974 UEFA Cup final second leg for Tottenham?","Martin Chivers","Ralph Coates","Alan Gilzean","Steve Perryman",1,"Ralph Coates scored for Tottenham, but Feyenoord won 4–2 on aggregate."],
+["Which team eliminated Real Madrid in the 2003–04 Champions League quarter-finals?","Monaco","Porto","Chelsea","Arsenal",0,"Monaco advanced on away goals after a 5–5 aggregate tie."]
+]}
+];
+const names=["Amateur","Professional","World Class","Legendary","Impossible"];
+let current=0,index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+let progress=JSON.parse(localStorage.getItem("footballIQProgress")||'{"scores":[0,0,0,0,0],"unlocked":1,"points":0}');
+function save(){localStorage.setItem("footballIQProgress",JSON.stringify(progress))}
+function renderHome(){
+$("home").style.display="block";$("quiz").style.display="none";$("result").style.display="none";
+$("totalScore").textContent=progress.points;$("unlocked").textContent=progress.unlocked+"/5";
+$("best").textContent=Math.max(...progress.scores)+"/10";
+$("levels").innerHTML="";
+levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.disabled=i>=progress.unlocked;b.innerHTML=`<span class="num">LEVEL 0${i+1}</span><span class="right">${i<progress.unlocked?"⚽":"🔒"}</span><h3>${l.name}</h3><p>${l.desc}</p><div class="progress"><i style="width:${progress.scores[i]*10}%"></i></div>`;b.onclick=()=>start(i);$("levels").appendChild(b)});
+}
+function start(i){current=i;index=0;score=0;$("home").style.display="none";$("result").style.display="none";$("quiz").style.display="block";showQuestion()}
+function showQuestion(){
+answered=false;let q=levels[current].questions[index];
+$("levelLabel").textContent="LEVEL 0"+(current+1)+" · "+names[current].toUpperCase();
+$("qCount").textContent=(index+1)+" / 10";$("qTag").textContent=names[current].toUpperCase()+" • QUESTION "+(index+1);
+$("question").textContent=q[0];$("bar").style.width=(index*10)+"%";$("liveScore").textContent="SCORE: "+score;
+$("feedback").style.display="none";$("next").disabled=true;$("next").textContent=index===9?"See results →":"Next question →";
+$("answers").innerHTML="";
+q.slice(1,5).forEach((a,j)=>{let b=document.createElement("button");b.className="answer";b.innerHTML=`<span class="letter">${String.fromCharCode(65+j)}</span><span>${a}</span>`;b.onclick=()=>choose(j);$("answers").appendChild(b)});
+}
+function choose(j){
+if(answered)return;answered=true;let q=levels[current].questions[index],correct=q[5];let buttons=[...$("answers").children];
+buttons.forEach((b,k)=>{b.disabled=true;if(k===correct)b.classList.add("correct");else if(k===j)b.classList.add("wrong")});
+if(j===correct)score++;
+$("feedback").style.display="block";$("feedback").innerHTML=`<strong>${j===correct?"Correct! ⚽":"Not quite."}</strong> ${q[6]}`;
+$("liveScore").textContent="SCORE: "+score;$("next").disabled=false;
+}
+$("next").onclick=()=>{if(!answered)return;if(index<9){index++;showQuestion()}else finish()};
+function finish(){
+$("quiz").style.display="none";$("result").style.display="block";$("finalScore").textContent=score+"/10";
+progress.scores[current]=Math.max(progress.scores[current],score);progress.points+=score;
+let passed=score>=8;if(passed&&progress.unlocked<current+2)progress.unlocked=current+2;save();
+$("resultEyebrow").textContent=passed?"LEVEL CLEARED":"CHALLENGE COMPLETE";
+$("resultTitle").textContent=passed?(current===4?"YOU ARE FOOTBALL IQ ELITE.":"LEVEL UNLOCKED."): "BACK TO THE TRAINING GROUND.";
+$("resultCopy").textContent=passed?(current===4?"You conquered every level. That's serious ball knowledge.":"You scored at least 8/10. The next level is now unlocked."):"You need at least 8/10 to unlock the next level. Give it another go.";
+$("continue").textContent=current===4&&passed?"Back to levels →":"Back to levels →";
+}
+$("backHome").onclick=renderHome;$("continue").onclick=renderHome;$("retry").onclick=()=>start(current);
+renderHome();
+</script>
+</body></html>
