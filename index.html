@@ -261,6 +261,46 @@ footer{color:#71869b}
  @keyframes ballPulse{from{filter:drop-shadow(0 8px 8px #0008)}to{filter:drop-shadow(0 14px 18px #53e2ff66)}}
 }
 
+
+/* PREMIUM MENU + GOOGLE-ONLY ACCOUNT PANEL */
+.drawer{background:radial-gradient(ellipse at 90% 0%,#1c4960 0,transparent 38%),linear-gradient(180deg,#0d1d2c,#07111c 78%);backdrop-filter:blur(22px)}
+.drawer:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.13;background:repeating-linear-gradient(135deg,transparent 0 25px,#b8eaff 26px 27px)}
+.drawer>*{position:relative}
+.drawer-head{padding-bottom:16px;border-bottom:1px solid #ffffff14}
+.drawer-section{border-color:#ffffff18}
+.drawer h2{font-size:21px;letter-spacing:1.2px}
+.drawer-link{background:linear-gradient(110deg,#142c40,#0e2031);border-color:#ffffff1a;box-shadow:inset 0 1px #ffffff0a;transition:.18s}
+.drawer-link:hover{transform:translateX(-2px);border-color:#c7ff3d77}
+.panel-kicker{font-size:9px;font-weight:950;letter-spacing:2.5px;color:#53e2ff;margin-bottom:9px}
+.account-panel,.settings-panel{position:relative;overflow:hidden}
+.account-card{display:flex;align-items:center;gap:11px;padding:15px;margin:17px 0 12px;border:1px solid #ffffff20;border-radius:15px;background:linear-gradient(120deg,#1b3449,#102337);box-shadow:0 12px 30px #0004}
+.google-mark{width:37px;height:37px;display:grid;place-items:center;flex:none;border-radius:11px;background:#fff;color:#4285f4;font-size:23px;font-weight:950;font-family:Arial,sans-serif}
+.account-copy{display:grid;gap:4px;min-width:0}.account-copy strong{font-size:12px}.account-copy small{font-size:10px;color:#9eb2c6}
+.secure-tag{margin-left:auto;color:#c7ff3d;font-size:8px;font-weight:900;letter-spacing:1px}
+.google-signin{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:13px;border:1px solid #d5dce5;border-radius:11px;background:#fff;color:#263238;font-size:13px;font-weight:800;box-shadow:0 8px 24px #0003;cursor:pointer}
+.google-signin:hover{background:#f1f5f9;transform:translateY(-1px)}
+.small-mark{width:22px;height:22px;border-radius:6px;font-size:16px;background:#f4f7fb}
+.account-status{margin:12px 0 16px;padding:11px;border:1px solid #53e2ff25;border-radius:10px;background:#53e2ff0a;color:#a8c0d3}
+.profile-divider{height:1px;background:#ffffff18;margin:18px 0}
+.account-panel label,.settings-panel label{display:flex;justify-content:space-between;color:#91a9bd;font-size:9px;font-weight:900;letter-spacing:1.6px}
+.account-panel .btn{font-size:11px}
+.account-footnote{display:block;margin-top:15px;color:#839bb0;font-size:10px;line-height:1.6}
+.settings-visual{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px;border:1px solid #53e2ff2b;border-radius:16px;background:linear-gradient(120deg,#14364a,#102337 70%,#1b342a);box-shadow:0 14px 30px #0004;overflow:hidden}
+.settings-pitch{position:relative;width:65px;height:65px;flex:none;border:1px solid #c7ff3d88;border-radius:50%;display:grid;place-items:center;background:repeating-linear-gradient(90deg,#c7ff3d0c 0 50%,transparent 50% 100%)}
+.settings-pitch:before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #c7ff3d66}
+.settings-pitch i{position:absolute;width:24px;height:24px;border:1px solid #c7ff3d66;border-radius:50%}
+.settings-pitch b{font-size:23px;filter:drop-shadow(0 3px 5px #000)}
+.settings-visual>div:last-child{display:grid;gap:5px}
+.settings-visual span{font-size:8px;color:#53e2ff;font-weight:900;letter-spacing:1.7px}
+.settings-visual strong{font-size:12px;letter-spacing:.6px}
+.settings-visual small{font-size:9px;color:#9db2c5;line-height:1.4}
+.setting-tile{display:flex;align-items:center;gap:11px;padding:14px 12px;margin:15px 0 17px;border:1px solid #ffffff1a;border-radius:13px;background:#ffffff08}
+.setting-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#c7ff3d18;color:#c7ff3d;font-size:21px}
+.setting-copy{display:grid;gap:4px;flex:1}.setting-copy strong{font-size:11px}.setting-copy small{font-size:9px;color:#91a9bd}
+.settings-panel input[type=range]{accent-color:#c7ff3d;margin:12px 0 4px}
+.setting-footer{display:flex;justify-content:space-between;gap:8px;margin-top:20px;padding-top:13px;border-top:1px solid #ffffff16;color:#708ba2;font-size:8px;font-weight:900;letter-spacing:1px}
+@media(max-width:600px){.drawer{width:min(360px,92vw)}.settings-visual{padding:13px}.setting-footer{font-size:7px}}
+
 </style>
 </head>
 <body>
@@ -269,8 +309,8 @@ footer{color:#71869b}
 <div class="drawer-backdrop" id="drawerBackdrop"></div><aside class="drawer" id="menuDrawer" aria-label="Main menu">
 <div class="drawer-head"><h2>⚽ GAME MENU</h2><button class="menu-btn" id="menuClose" aria-label="Close menu">×</button></div>
 <div class="drawer-section"><button class="drawer-link" id="menuHome">⌂ Home</button><button class="drawer-link" id="menuProfile">👤 Profile & Login</button><button class="drawer-link" id="menuSettings">⚙ Settings</button><button class="drawer-link" id="menuRate">⭐ Rate the game</button></div>
-<div class="drawer-section" id="profilePanel" style="display:none"><h2>PLAYER PROFILE</h2><label for="profileName">Choose your player name</label><input id="profileName" maxlength="18" placeholder="Your nickname"><button class="btn primary" id="saveProfile">Save local profile</button><div id="profileStatus" class="menu-note" style="margin-top:10px">This demo profile is saved only on this device.</div><div style="margin-top:14px"><button class="drawer-link" disabled style="opacity:.5;cursor:not-allowed">Continue with Google · Setup needed</button><button class="drawer-link" disabled style="opacity:.5;cursor:not-allowed">Continue with Apple · Setup needed</button><button class="drawer-link" disabled style="opacity:.5;cursor:not-allowed">Create secure account · Coming soon</button></div><small>Google/Apple sign-in and secure accounts need an authentication service and setup. These buttons are previews, not working sign-in yet.</small></div>
-<div class="drawer-section" id="settingsPanel" style="display:none"><h2>SETTINGS</h2><div class="music-row" style="margin-top:16px"><strong>🎵 Background music</strong><button class="btn primary" id="musicToggle" style="width:auto;margin:0">OFF</button></div><label for="musicVolume">Music volume</label><input id="musicVolume" type="range" min="0" max="100" value="35"><p class="menu-note">Original Football IQ stadium-style tune. Tap ON to start the music.</p><div class="drawer-section" id="ratingPanel" style="display:none"><h2>RATE THE GAME</h2><p class="menu-note">How much are you enjoying The Football IQ?</p><div id="ratingStars" style="display:flex;gap:8px;margin:14px 0;flex-wrap:wrap"><button type="button" class="btn" data-rating="1" aria-label="Rate 1 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="2" aria-label="Rate 2 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="3" aria-label="Rate 3 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="4" aria-label="Rate 4 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="5" aria-label="Rate 5 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button></div><p id="ratingStatus" class="menu-note" aria-live="polite">Choose from 1 to 5 stars.</p><small>Your rating is saved on this device. It is not a public/global rating yet.</small></div>
+<div class="drawer-section account-panel" id="profilePanel" style="display:none"><div class="panel-kicker">YOUR FOOTBALL IQ ID</div><h2>PLAYER PROFILE</h2><div class="account-card"><div class="google-mark">G</div><div class="account-copy"><strong>Connect with Google</strong><small>Use your Google account to sign in.</small></div><span class="secure-tag">SECURE</span></div><button class="google-signin" id="googleSignIn"><span class="google-mark small-mark">G</span> Continue with Google <span>↗</span></button><div id="profileStatus" class="menu-note account-status" aria-live="polite">Google sign-in is being prepared. Account connection needs the site's Google OAuth setup.</div><div class="profile-divider"></div><label for="profileName">PLAYER NAME</label><input id="profileName" maxlength="18" placeholder="Your nickname"><button class="btn secondary" id="saveProfile">Save player name on this device</button><small class="account-footnote">Only Google sign-in will be offered. No Apple sign-in or other account providers.</small></div>
+<div class="drawer-section settings-panel" id="settingsPanel" style="display:none"><div class="panel-kicker">MATCHDAY CONTROL ROOM</div><h2>GAME SETTINGS</h2><div class="settings-visual"><div class="settings-pitch"><i></i><b>⚽</b></div><div><span>THE FOOTBALL IQ</span><strong>MAKE IT YOUR GAME.</strong><small>Personalise your matchday experience.</small></div></div><div class="setting-tile"><div class="setting-icon">♫</div><div class="setting-copy"><strong>Background music</strong><small>Original stadium-style soundtrack</small></div><button class="btn primary" id="musicToggle" style="width:auto;margin:0">OFF</button></div><label for="musicVolume">MUSIC VOLUME <span id="volumeValue">35%</span></label><input id="musicVolume" type="range" min="0" max="100" value="35"><p class="menu-note">Your sound settings are saved on this device.</p><div class="setting-footer"><span>⚙ VERSION 1.0</span><span>BUILT FOR FOOTBALL FANS</span></div><div class="drawer-section" id="ratingPanel" style="display:none"><h2>RATE THE GAME</h2><p class="menu-note">How much are you enjoying The Football IQ?</p><div id="ratingStars" style="display:flex;gap:8px;margin:14px 0;flex-wrap:wrap"><button type="button" class="btn" data-rating="1" aria-label="Rate 1 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="2" aria-label="Rate 2 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="3" aria-label="Rate 3 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="4" aria-label="Rate 4 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button><button type="button" class="btn" data-rating="5" aria-label="Rate 5 out of 5" style="width:auto;min-width:42px;padding:10px 12px;font-size:22px">☆</button></div><p id="ratingStatus" class="menu-note" aria-live="polite">Choose from 1 to 5 stars.</p><small>Your rating is saved on this device. It is not a public/global rating yet.</small></div>
 </div>
 </aside>
 <main id="home">
@@ -463,6 +503,8 @@ function renderGameRating(){[...$("ratingStars").querySelectorAll("[data-rating]
 $("ratingStars").addEventListener("click",e=>{const b=e.target.closest("[data-rating]");if(!b)return;savedGameRating=Number(b.dataset.rating);localStorage.setItem("footballIQRating",String(savedGameRating));renderGameRating()});
 renderGameRating();
 $("profileName").value=localStorage.getItem("footballIQPlayerName")||"";
+$("googleSignIn").addEventListener("click",()=>{$("profileStatus").textContent="Google sign-in is not connected yet. The site needs a Google OAuth Client ID before anyone can securely sign in.";});
+$("musicVolume").addEventListener("input",()=>{$("volumeValue").textContent=$("musicVolume").value+"%";});
 $("saveProfile").addEventListener("click",()=>{const n=$("profileName").value.trim().replace(/[<>]/g,"").slice(0,18);if(!n){$("profileStatus").textContent="Enter a player name first.";return}localStorage.setItem("footballIQPlayerName",n);$("profileStatus").textContent="Profile saved on this device as "+n+"."});
 $("musicVolume").value=localStorage.getItem("footballIQMusicVolume")||"35";
 const savedMusicPreference=localStorage.getItem("footballIQMusicOn")==="true";
