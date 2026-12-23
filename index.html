@@ -61,6 +61,106 @@ footer{text-align:center;color:#718077;font-size:11px;margin-top:48px}
 .header-actions{display:flex;align-items:center;gap:10px}.menu-btn{position:relative;z-index:30;width:48px;height:48px;min-width:48px;border-radius:12px;background:#17231b;border:1px solid var(--line);color:var(--green);font-size:25px;font-weight:900;cursor:pointer;pointer-events:auto;touch-action:manipulation}.drawer-backdrop{display:none;position:fixed;inset:0;background:#0009;z-index:20}.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(340px,88vw);overflow:auto;background:#101812;border-left:1px solid var(--line);padding:24px;z-index:21;transform:translateX(105%);transition:transform .22s}.drawer.open{transform:translateX(0)}.drawer-backdrop.open{display:block}.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.drawer h2{font-size:19px;margin:0}.drawer-section{border-top:1px solid var(--line);padding:18px 0}.drawer-link{display:block;width:100%;text-align:left;padding:13px;margin:5px 0;border-radius:10px;border:1px solid var(--line);background:#17231b;color:var(--white);font-weight:750}.drawer label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.drawer input{width:100%;padding:12px;border-radius:9px;border:1px solid #34463a;background:#0d140f;color:var(--white);font:inherit}.drawer small{color:var(--muted);line-height:1.5}.drawer .btn{width:100%;margin-top:9px}.music-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.music-row input{width:130px;padding:0}.menu-note{font-size:11px;color:var(--muted);line-height:1.5}
 @media(max-width:600px){.header-actions .pill{display:none}.drawer{padding:20px}}
 @media(max-width:600px){.levels{grid-template-columns:1fr}header{margin-bottom:28px}.wrap{padding:20px 15px 45px}h1{letter-spacing:-2px}.level{min-height:130px}}
+
+/* THE FOOTBALL IQ — STADIUM EDITION visual upgrade */
+:root{
+ --bg:#050a12;--panel:#0d1724;--panel2:#142338;--green:#baff35;
+ --muted:#9aabc0;--line:rgba(143,177,214,.19);--white:#f4f8ff;
+ --cyan:#43dcff;--pitch:#071a18;
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(0,221,255,.16),transparent 34%),
+  radial-gradient(ellipse at 88% 8%,rgba(186,255,53,.13),transparent 30%),
+  linear-gradient(180deg,#071321 0%,#050a12 58%,#07140f 100%);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.22;
+ background:
+  linear-gradient(90deg,transparent 49.8%,rgba(150,210,210,.08) 50%,transparent 50.2%),
+  repeating-linear-gradient(0deg,transparent 0 74px,rgba(160,220,210,.035) 75px 76px);
+ mask-image:linear-gradient(to bottom,black,transparent 82%);
+}
+.wrap{max-width:1080px;padding-top:24px}
+header{margin-bottom:52px}
+.brand{font-size:16px;letter-spacing:2.4px;text-shadow:0 0 24px rgba(186,255,53,.16)}
+.brand span{color:var(--green)}
+.pill{background:rgba(13,25,39,.72);border-color:rgba(125,170,210,.24);backdrop-filter:blur(12px)}
+.menu-btn{background:linear-gradient(145deg,#172b40,#0c1928);border-color:rgba(67,220,255,.34);box-shadow:0 8px 26px #0005, inset 0 1px #ffffff12}
+.menu-btn:hover{border-color:var(--green);color:var(--green);transform:translateY(-2px)}
+.hero{position:relative;margin:38px 0 46px;padding:38px 18px 30px;border:1px solid rgba(133,180,210,.15);border-radius:28px;overflow:hidden;background:linear-gradient(135deg,rgba(18,39,57,.76),rgba(7,18,28,.62));box-shadow:0 24px 70px #0005,inset 0 1px #ffffff12;backdrop-filter:blur(16px)}
+.hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(67,220,255,.14),transparent 58%),linear-gradient(120deg,transparent 30%,rgba(186,255,53,.045),transparent 70%)}
+.hero>*{position:relative}
+.eyebrow{color:var(--cyan);letter-spacing:4px;text-shadow:0 0 18px #43dcff55}
+h1{font-size:clamp(48px,9vw,88px);letter-spacing:-5px;text-shadow:0 8px 35px #0008}
+h1 em{color:var(--green);text-shadow:0 0 34px #baff3545}
+.sub{color:#b4c3d5}
+.stats{gap:12px;margin:28px 0 4px}
+.stat{background:linear-gradient(145deg,rgba(23,43,62,.94),rgba(10,22,34,.94));border:1px solid rgba(126,175,215,.2);border-radius:16px;min-width:125px;box-shadow:0 10px 24px #0003,inset 0 1px #ffffff0b;transition:transform .2s,border-color .2s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(186,255,53,.5)}
+.stat b{font-size:25px;color:#fff}
+.stat small{color:#9db1c8;letter-spacing:1.3px}
+.section-title{margin-bottom:17px}
+.section-title h2{font-size:20px;letter-spacing:1px}
+.section-title small{color:#8fa4ba}
+.levels{gap:16px}
+.level{
+ min-height:166px;padding:23px;border-radius:20px;
+ background:linear-gradient(145deg,rgba(22,42,61,.96),rgba(9,20,32,.98));
+ border:1px solid rgba(125,174,214,.2);
+ box-shadow:0 14px 32px #0004,inset 0 1px #ffffff0b;
+ overflow:hidden;transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.level:after{content:"";position:absolute;width:150px;height:150px;right:-65px;bottom:-88px;border-radius:50%;background:rgba(67,220,255,.08);filter:blur(2px);pointer-events:none}
+.level:not(:disabled):hover{border-color:var(--green);transform:translateY(-5px);box-shadow:0 20px 38px #0006,0 0 25px #baff3510}
+.level .num{color:var(--cyan);font-size:10px;letter-spacing:2.4px}
+.level h3{font-size:26px;letter-spacing:-.7px}
+.level p{font-size:13px;color:#a8b9cc}
+.level .right{font-size:23px;filter:drop-shadow(0 0 8px #baff3544)}
+.level .progress{height:6px;background:#263a4d;border-radius:20px}
+.level .progress i{background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 12px #baff3588;border-radius:20px}
+.note{color:#8498ae}
+#quiz,#online{filter:drop-shadow(0 18px 40px #0005)}
+.quiztop{color:#9db1c8}
+.track{height:7px;background:#1a2c3d}
+.track i{background:linear-gradient(90deg,var(--cyan),var(--green));box-shadow:0 0 14px #baff3577}
+.qcard{background:linear-gradient(145deg,rgba(20,40,59,.98),rgba(8,19,31,.99));border:1px solid rgba(129,179,219,.22);border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 22px 55px #0005,inset 0 1px #ffffff12}
+.qtag{color:var(--cyan);letter-spacing:2.5px}
+.question{font-size:clamp(23px,4.5vw,34px);line-height:1.22;letter-spacing:-.8px}
+.answer{background:rgba(5,14,24,.82);border:1px solid rgba(130,170,205,.24);border-radius:14px;padding:17px;transition:transform .16s,border-color .16s,background .16s}
+.answer:hover:not(:disabled){border-color:var(--cyan);background:#14283a;transform:translateX(3px)}
+.answer .letter{display:grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:#baff3515;color:var(--green)}
+.answer.correct{border-color:var(--green);background:#20351b}
+.answer.wrong{border-color:#ff7777;background:#351d26}
+.feedback{background:#091522;border:1px solid rgba(130,170,205,.15);border-radius:13px;color:#afc0d2}
+.btn{border-radius:12px;padding:14px 19px;transition:transform .16s,filter .16s,box-shadow .16s}
+.btn:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
+.primary{background:linear-gradient(135deg,#d4ff68,#a8ed27);color:#10190b;box-shadow:0 8px 22px #baff3522}
+.secondary{background:linear-gradient(145deg,#1b3045,#102033);border:1px solid rgba(132,177,215,.24);color:#edf5ff}
+#result{background:linear-gradient(145deg,#14283a,#0a1725);border:1px solid rgba(133,181,218,.24);border-radius:24px;box-shadow:0 24px 60px #0006}
+.score{color:var(--green);text-shadow:0 0 28px #baff3544}
+.result-copy{color:#a9bbce}
+.drawer{background:linear-gradient(180deg,#102338,#091522);border-left:1px solid rgba(67,220,255,.25);box-shadow:-25px 0 70px #0008}
+.drawer-link{background:linear-gradient(145deg,#172d43,#102033);border-color:rgba(132,177,215,.2)}
+.drawer-link:hover:not(:disabled){border-color:var(--green);background:#1b3447}
+.drawer input{background:#071522;border-color:#314a61}
+footer{color:#8298ad}
+footer a{box-shadow:0 8px 24px #0005,0 0 22px #baff3512}
+@media(max-width:600px){
+ .wrap{padding:16px 13px 38px}
+ header{margin-bottom:25px}
+ .hero{padding:30px 12px 23px;border-radius:21px;margin:20px 0 30px}
+ h1{letter-spacing:-2.8px}
+ .stats{gap:8px}
+ .stat{min-width:calc(50% - 6px);padding:11px 9px}
+ .levels{gap:12px}
+ .level{min-height:145px;padding:19px;border-radius:17px}
+ .qcard{border-radius:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
