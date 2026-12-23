@@ -161,6 +161,106 @@ footer a{box-shadow:0 8px 24px #0005,0 0 22px #baff3512}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* FULL REDESIGN — FOOTBALL IQ MATCHDAY */
+:root{--bg:#060b12;--panel:#0d1926;--green:#c7ff3d;--cyan:#53e2ff;--muted:#9aacc0;--line:#24364a;--white:#f5f8fc}
+body{background:#060b12;color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% -20%,#19334a 0,transparent 58%),linear-gradient(180deg,#07111d,#060b12 70%)}
+.wrap{max-width:1180px;padding:22px 24px 70px}
+header{margin-bottom:24px;padding:0 2px}
+.brand{font-size:14px;letter-spacing:2.6px}
+.brand span{color:var(--green)}
+.header-actions .pill{letter-spacing:1.4px;font-size:10px}
+.menu-btn{width:44px;height:44px;min-width:44px;background:#102034;border:1px solid #2c435b;border-radius:13px}
+.hero-v2{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;position:relative;margin:0 0 42px;padding:clamp(24px,4vw,48px);min-height:420px;overflow:hidden;border:1px solid #2a4054;border-radius:28px;background:linear-gradient(115deg,#11263a 0%,#0b1725 55%,#0a1420 100%);box-shadow:0 28px 80px #0007}
+.hero-v2:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#c7ff3d08 100%),repeating-linear-gradient(135deg,transparent 0 34px,#ffffff05 35px 36px)}
+.hero-copy,.hero-art,.hero-stats{position:relative;z-index:1}
+.live-kicker{display:flex;align-items:center;gap:10px;color:var(--green);font-size:10px;font-weight:950;letter-spacing:2.8px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#c7ff3d;box-shadow:0 0 14px #c7ff3d;display:inline-block}
+.hero-season{margin-top:24px;color:#91a7bc;font-size:10px;font-weight:850;letter-spacing:2px}
+.hero-season b{color:var(--cyan)}.hero-season span{padding:0 7px;color:#49627a}
+.hero-v2 h1{font-size:clamp(48px,6.6vw,82px);line-height:.91;letter-spacing:-5px;margin:17px 0 18px;font-weight:1000}
+.hero-v2 h1 em{color:var(--green);font-style:normal;text-shadow:0 0 35px #c7ff3d2c}
+.hero-lead{max-width:460px;color:#b1c1d0;font-size:15px;line-height:1.75}
+.hero-cta{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.hero-play{padding:16px 23px;font-size:12px;letter-spacing:1px}
+.hero-online{padding:16px 20px;font-size:12px;letter-spacing:.5px}
+.hero-proof{display:flex;align-items:center;gap:12px;margin-top:26px;color:#7f95aa;font-size:9px;font-weight:900;letter-spacing:1.8px;flex-wrap:wrap}
+.hero-proof i{width:4px;height:4px;border-radius:50%;background:var(--green)}
+.hero-art{height:320px;min-width:0;display:grid;place-items:center;isolation:isolate}
+.stadium-glow{position:absolute;width:82%;height:72%;border-radius:50%;background:#43bfe51c;filter:blur(42px);z-index:-2}
+.stadium-ring{position:absolute;width:280px;height:280px;border:1px solid #5ce5ff27;border-radius:50%;transform:rotate(-25deg) scaleX(1.35)}
+.ring-two{width:340px;height:340px;border-color:#c7ff3d1b;transform:rotate(25deg) scaleX(1.25)}
+.pitch-board{position:relative;width:min(78%,350px);aspect-ratio:1.12;border:2px solid #c7ff3d9c;border-radius:48%;background:linear-gradient(145deg,#173e3a,#0c2529);box-shadow:0 0 0 10px #c7ff3d0a,0 0 55px #39e2ff24,inset 0 0 45px #0008;transform:rotate(-13deg);overflow:hidden}
+.pitch-board:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff08 0 25%,transparent 25% 50%);border-radius:inherit}
+.pitch-mid{position:absolute;top:0;bottom:0;left:50%;border-left:1px solid #b8e7d86b}
+.pitch-circle{position:absolute;width:34%;aspect-ratio:1;border:1px solid #b8e7d86b;border-radius:50%;left:33%;top:33%}
+.pitch-box{position:absolute;top:29%;height:42%;width:17%;border:1px solid #b8e7d86b}
+.pitch-left{left:-1px;border-left:0}.pitch-right{right:-1px;border-right:0}
+.pitch-ball{position:absolute;left:43%;top:37%;font-size:57px;filter:drop-shadow(0 10px 12px #0009);transform:rotate(13deg)}
+.art-label{position:absolute;padding:10px 13px;border:1px solid #6c91aa55;background:#081521dd;border-radius:9px;color:#91a8bb;font-size:9px;letter-spacing:1.7px;box-shadow:0 10px 30px #0005}
+.label-top{top:12%;right:2%}.label-top b{color:var(--green);margin-left:7px}
+.label-bottom{bottom:8%;left:0;display:grid;gap:5px}.label-bottom b{color:var(--green);font-size:10px}
+.art-score{position:absolute;right:0;bottom:22%;display:grid;gap:2px;text-align:right}
+.art-score small{font-size:9px;letter-spacing:2px;color:#90a7ba}.art-score strong{font-size:39px;letter-spacing:-2px}.art-score strong span{color:var(--green);font-size:20px}.art-score em{font-size:8px;letter-spacing:2px;color:var(--cyan);font-style:normal}
+.hero-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0}
+.hero-stats .stat{min-width:0;margin:0;padding:13px 16px;border:1px solid #2a4054;border-radius:13px;background:#091624c9;box-shadow:none}
+.hero-stats .stat b{font-size:23px}.hero-stats .stat small{font-size:9px;letter-spacing:1.4px}
+.section-title{margin:0 0 16px;align-items:center}
+.section-title h2{font-size:16px;letter-spacing:2px}.section-title small{font-size:10px;letter-spacing:1px}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 38px}
+.mode-card{display:flex;align-items:center;gap:15px;text-align:left;padding:19px 20px;border-radius:17px;border:1px solid #2b4258;background:linear-gradient(110deg,#142a3e,#0c1a29);color:var(--white);cursor:pointer;transition:.2s}
+.mode-card:hover{transform:translateY(-3px);border-color:var(--green);box-shadow:0 12px 30px #0005}
+.mode-icon{display:grid;place-items:center;width:47px;height:47px;border-radius:13px;background:#c7ff3d17;font-size:23px}
+.duel-card .mode-icon{background:#53e2ff17}
+.mode-text{display:grid;gap:5px}.mode-text b{font-size:12px;letter-spacing:1.4px}.mode-text small{color:#8fa4b8;font-size:11px}
+.mode-arrow{margin-left:auto;color:var(--green);font-size:21px}
+.levels{gap:14px}
+.level{min-height:178px;padding:20px;border-radius:17px;background:linear-gradient(145deg,#12273a,#0a1724);border:1px solid #273e54;box-shadow:0 12px 28px #0003}
+.level:not(:disabled):hover{border-color:var(--green);transform:translateY(-4px);box-shadow:0 18px 34px #0006,0 0 22px #c7ff3d12}
+.level-topline{display:flex;justify-content:space-between;align-items:center;padding-right:34px}
+.level .num{color:var(--cyan);font-size:9px;letter-spacing:2px}
+.level-status{font-size:8px;font-weight:900;letter-spacing:1.3px;color:var(--green)}
+.level:disabled .level-status{color:#74869a}
+.level h3{font-size:24px;margin:16px 0 5px}
+.level p{font-size:11px;color:#95a9bc}
+.level .right{top:17px;right:18px;font-size:19px}
+.level-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:17px;color:#758ba0;font-size:8px;font-weight:850;letter-spacing:1px}
+.level .progress{height:5px;margin-top:8px;background:#25394d}
+.level .progress i{background:linear-gradient(90deg,var(--cyan),var(--green))}
+.note{font-size:10px;color:#71869b;margin-top:20px}
+.qcard{background:linear-gradient(145deg,#142a3e,#091725);border:1px solid #2a4055}
+.answer{background:#091725;border-color:#2a4055}
+.primary{background:linear-gradient(135deg,#d9ff72,#b7f52d);color:#10190b}
+.secondary{background:#142a3e;border:1px solid #2c455d;color:#eef6ff}
+#result{background:linear-gradient(145deg,#142a3e,#091725);border-color:#2a4055}
+.drawer{background:#0b1928;border-left:1px solid #2b4359}
+.drawer-link{background:#12283c;border-color:#2a4055}
+footer{color:#71869b}
+@media(max-width:760px){
+ .wrap{padding:15px 14px 45px}
+ .hero-v2{grid-template-columns:1fr;gap:0;padding:27px 20px 19px;margin-bottom:30px}
+ .hero-v2 h1{font-size:clamp(48px,13vw,68px);letter-spacing:-3px}
+ .hero-art{height:240px;margin:4px 0 0}
+ .pitch-board{width:220px}
+ .stadium-ring{width:210px;height:210px}.ring-two{width:260px;height:260px}
+ .art-score{right:2%;bottom:18%}.art-score strong{font-size:30px}
+ .label-top{right:0;top:7%}.label-bottom{left:0;bottom:3%}
+ .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .hero-stats .stat{padding:11px 12px}
+ .mode-grid{grid-template-columns:1fr;gap:9px;margin-bottom:30px}
+ .mode-card{padding:15px}
+ .levels{grid-template-columns:1fr}
+ .level{min-height:155px}
+ header{margin-bottom:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero-art{animation:artFloat 7s ease-in-out infinite}
+ .pitch-ball{animation:ballPulse 3s ease-in-out infinite alternate}
+ @keyframes artFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+ @keyframes ballPulse{from{filter:drop-shadow(0 8px 8px #0008)}to{filter:drop-shadow(0 14px 18px #53e2ff66)}}
+}
+
 </style>
 </head>
 <body>
@@ -174,9 +274,32 @@ footer a{box-shadow:0 8px 24px #0005,0 0 22px #baff3512}
 </div>
 </aside>
 <main id="home">
-<section class="hero"><div class="eyebrow">HOW WELL DO YOU REALLY KNOW FOOTBALL?</div><h1>PROVE YOUR<br><em>FOOTBALL IQ.</em></h1><div class="sub">Play a free football trivia game with 50 questions across five levels.<br>Challenge your football knowledge in Solo Career or Online 1v1.<br>Score 8/10 to unlock the next level.</div>
-<div class="stats"><div class="stat"><b id="totalScore">0</b><small>TOTAL POINTS</small></div><div class="stat"><b id="unlocked">1/5</b><small>LEVELS UNLOCKED</small></div><div class="stat"><b id="best">—</b><small>BEST LEVEL SCORE</small></div><div class="stat"><img src="https://hits.sh/johnsplayz.github.io/the-football-iq.svg?label=SITE%20VISITS&color=%23b7ff4a&labelColor=%23111a15" alt="Site visits counter" style="height:22px;max-width:100%"><small>WEBSITE VISITS</small></div></div></section>
-<div class="section-title"><h2>GAME MODES</h2><small>Choose how to play</small></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px"><button class="btn secondary" id="soloMode">⚽ Solo Career</button><button class="btn primary" id="openOnline">🌐 Online 1v1</button></div><div class="section-title"><h2>CHOOSE YOUR LEVEL</h2><small>8/10 to advance</small></div><section class="levels" id="levels"></section>
+<section class="hero hero-v2">
+ <div class="hero-copy">
+  <div class="live-kicker"><span class="live-dot"></span> THE ULTIMATE FOOTBALL CHALLENGE</div>
+  <div class="hero-season">SEASON <b>01</b> <span>•</span> YOUR KNOWLEDGE. YOUR LEGACY.</div>
+  <h1>FOOTBALL IS<br><em>YOUR GAME.</em></h1>
+  <p class="hero-lead">Think you know the beautiful game? Prove it across five levels, earn your place, and take on a friend in 1v1.</p>
+  <div class="hero-cta"><button class="btn primary hero-play" id="soloMode">▶ PLAY SOLO</button><button class="btn secondary hero-online" id="openOnline">⚡ CHALLENGE A FRIEND</button></div>
+  <div class="hero-proof"><span>50 QUESTIONS</span><i></i><span>5 LEVELS</span><i></i><span>1V1 DUELS</span></div>
+ </div>
+ <div class="hero-art" aria-hidden="true">
+  <div class="stadium-glow"></div><div class="stadium-ring ring-one"></div><div class="stadium-ring ring-two"></div>
+  <div class="pitch-board"><div class="pitch-mid"></div><div class="pitch-circle"></div><div class="pitch-box pitch-left"></div><div class="pitch-box pitch-right"></div><div class="pitch-ball">⚽</div></div>
+  <div class="art-label label-top">MATCH DAY <b>01</b></div><div class="art-label label-bottom"><span>YOUR NEXT MOVE</span><b>START PLAYING ↗</b></div>
+  <div class="art-score"><small>FOOTBALL IQ</small><strong>100<span>%</span></strong><em>BUILT DIFFERENT.</em></div>
+ </div>
+ <div class="stats hero-stats">
+  <div class="stat"><b id="totalScore">0</b><small>TOTAL POINTS</small></div>
+  <div class="stat"><b id="unlocked">1/5</b><small>LEVELS UNLOCKED</small></div>
+  <div class="stat"><b id="best">—</b><small>BEST LEVEL SCORE</small></div>
+  <div class="stat visits-stat"><img src="https://hits.sh/johnsplayz.github.io/the-football-iq.svg?label=SITE%20VISITS&color=%23b7ff4a&labelColor=%23111a15" alt="Site visits counter" style="height:22px;max-width:100%"><small>WEBSITE VISITS</small></div>
+ </div>
+</section>
+<div class="section-title"><h2>GAME MODES</h2><small>Choose how to play</small></div><div class="mode-grid">
+ <button class="mode-card solo-card" onclick="document.getElementById('soloMode').click()"><span class="mode-icon">⚽</span><span class="mode-text"><b>SOLO CAREER</b><small>Climb the ranks. Beat every level.</small></span><span class="mode-arrow">↗</span></button>
+ <button class="mode-card duel-card" onclick="document.getElementById('openOnline').click()"><span class="mode-icon">⚡</span><span class="mode-text"><b>ONLINE 1V1</b><small>Challenge a friend head-to-head.</small></span><span class="mode-arrow">↗</span></button>
+</div><div class="section-title"><h2>CHOOSE YOUR LEVEL</h2><small>8/10 to advance</small></div><section class="levels" id="levels"></section>
 <div class="note">Each level has 10 multiple-choice trivia questions. Your progress is saved on this device.</div>
 </main>
 <section id="online" style="display:none;max-width:720px;margin:0 auto">
@@ -277,7 +400,7 @@ function renderHome(){
  $("home").style.display="block";$("quiz").style.display="none";$("result").style.display="none";
  $("totalScore").textContent=progress.points;$("unlocked").textContent=progress.unlocked+"/5";
  $("best").textContent=Math.max(...progress.scores)+"/10";$("levels").innerHTML="";
- levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.disabled=i>=progress.unlocked;b.innerHTML=`<span class="num">LEVEL 0${i+1}</span><span class="right">${i<progress.unlocked?"⚽":"🔒"}</span><h3>${l.name}</h3><p>${l.desc}</p><div class="progress"><i style="width:${progress.scores[i]*10}%"></i></div>`;b.onclick=()=>start(i);$("levels").appendChild(b)});
+ levels.forEach((l,i)=>{let b=document.createElement("button");b.className="level";b.disabled=i>=progress.unlocked;b.innerHTML=`<span class="level-topline"><span class="num">STAGE 0${i+1}</span><span class="level-status">${i<progress.unlocked?(progress.scores[i]>0?"IN PROGRESS":"AVAILABLE"):"LOCKED"}</span></span><span class="right">${i<progress.unlocked?"⚽":"🔒"}</span><h3>${l.name}</h3><p>${l.desc}</p><div class="level-bottom"><span>${progress.scores[i]}/10 BEST SCORE</span><span>8/10 TO ADVANCE</span></div><div class="progress"><i style="width:${progress.scores[i]*10}%"></i></div>`;b.onclick=()=>start(i);$("levels").appendChild(b)});
 }
 function start(i){current=i;index=0;score=0;$("home").style.display="none";$("result").style.display="none";$("quiz").style.display="block";showQuestion()}
 function showQuestion(){
