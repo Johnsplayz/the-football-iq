@@ -1,6 +1,9 @@
 name: Build Android App Bundle and Test APK
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'app/build-trigger.txt'
 jobs:
   build:
     runs-on: ubuntu-latest
